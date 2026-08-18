@@ -21,18 +21,8 @@ Required Python packages:
   - networkx
   - matplotlib
   - tqdm
-
-Example environment setup:
-  conda create -n mfdstg python=3.10 -y
-  conda activate mfdstg
-  pip install torch torchvision torchaudio
-  pip install torch-geometric numpy pandas scipy scikit-learn networkx matplotlib tqdm
-
-The PyTorch command should be selected from the official PyTorch installation
-page according to the local CUDA version. PyTorch Geometric must be compatible
-with the installed PyTorch version.
-
 2. Directory structure
+
 ----------------------
 cmapss/
   train_graph_prognosis.py       Main training entry
@@ -61,12 +51,6 @@ The preprocessing procedure is implemented in data/CMAPSS/CMAPSS.py:
   5) construct piecewise-linear RUL labels with RUL_max = 125;
   6) use a temporal window of 50 cycles and retain the last window for each
      test engine when performing the standard C-MAPSS evaluation.
-
-Before running the preprocessing script, set data_directory, output_directory,
-and data_paths at the bottom of data/CMAPSS/CMAPSS.py to local paths. The
-preprocessed files required by the graph dataset are:
-  datasets/raw/train_FD001.csv ... train_FD004.csv
-  datasets/raw/test_FD001.csv  ... test_FD004.csv
 
 4. Dynamic graph construction
 -----------------------------
@@ -139,15 +123,3 @@ For each test engine, the standard evaluation uses the prediction associated
 with its last available window. Saved prediction and label arrays can be found
 under RUL/FD00X/best/ and can be used to reproduce the prediction curves and
 error-distribution figures.
-
-8. Main execution flow
-----------------------
-  train_graph_prognosis.py
-    -> train_utils.setup()
-    -> MyOwnDataset.process()
-    -> PSDA_Network.forward()
-    -> MSE + 0.1 * node-level frequency contrastive loss
-    -> validation metrics and checkpoint selection
-
-For questions or problems with reproduction, please open an issue at the
-repository URL shown above.
