@@ -1,9 +1,6 @@
 # MFD-STG
-This is the code repository for MFD-STG, the method proposed in the paper "A Multi-Frequency Decoupled Spatio-temporal Graph Neural Network for RUL Prediction of Turbofan Engines".
-This package implements the multi-frequency decoupled spatio-temporal graph
-neural network (MFD-STG) for remaining useful life (RUL) prediction on the
-NASA C-MAPSS dataset. The four subsets FD001, FD002, FD003, and FD004 are
-supported.
+This is the code repository for MFD-STG, the method proposed in the paper "A Multi-Frequency Decoupled Spatio-temporal Graph Neural Network for RUL Prediction of Turbofan Engines"(tentative).
+This package implements the multi-frequency decoupled spatio-temporal graph neural network (MFD-STG) for remaining useful life (RUL) prediction on the NASA C-MAPSS dataset. The four subsets FD001, FD002, FD003, and FD004 are supported.The complete code will be released upon acceptance of the paper.
 
 1. Software and hardware
 ------------------------
